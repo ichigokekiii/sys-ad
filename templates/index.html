@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.css" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=23">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=24">
 </head>
 <body>
   <div
@@ -26,6 +26,16 @@
       <input id="place-query" type="search" name="q" placeholder="Search Metro Manila" autocomplete="off" enterkeyhint="search">
     </label>
     <ul id="place-results" hidden></ul>
+  </form>
+
+  <form id="address-lookup" method="get" action="/" role="search">
+    <label class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        <path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+      </svg>
+      <input id="address-query" type="search" name="address" value="{{ address_value }}" placeholder="Look up an IP or address" autocomplete="off" enterkeyhint="search" aria-label="Look up an IP or address">
+    </label>
   </form>
 
   <div id="modal" hidden role="dialog" aria-labelledby="card-title">
@@ -99,6 +109,7 @@
               </details>
               {% if quiz.choices %}
               <form action="/quiz" method="post">
+                <input type="hidden" name="address" value="{{ address_value }}">
                 <p class="ask">{{ quiz.prompt }}</p>
                 {% for choice in quiz.choices %}
                 <label>
