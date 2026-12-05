@@ -8,6 +8,7 @@ import os
 
 from flask import Flask, jsonify, render_template, request
 
+from csvlog import log_lookup
 from fun import grade, map_embed, quiz_for, roast
 from ipinfo import current_mode, lookup, resolve_query_ip
 from places import search_places
@@ -48,6 +49,11 @@ def _render(card, quiz, quiz_result, address=""):
 def index():
     address = request.args.get("address", "").strip()
     card, quiz = _card_and_quiz(address)
+    if address:
+        try:
+            log_lookup(card)
+        except OSError:
+            pass  # A full or read-only disk must not break the page.
     return _render(card, quiz, None, address)
 
 
