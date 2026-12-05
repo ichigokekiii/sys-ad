@@ -33,6 +33,7 @@ class LookupResult:
     longitude: float | None
     source: str
     notice: str | None
+    raw: dict | None = None
 
 
 def parse_forwarded(header: str | None) -> str | None:
@@ -161,6 +162,7 @@ def _from_ipwho(payload) -> LookupResult:
         _coord(payload.get("longitude")),
         "ipwho.is",
         None,
+        raw=payload,
     )
 
 
@@ -181,6 +183,7 @@ def _from_ipapi(payload) -> LookupResult:
         _coord(payload.get("longitude")),
         "ipapi.co",
         None,
+        raw=payload,
     )
 
 
@@ -206,6 +209,7 @@ def _result(
     longitude,
     source,
     notice,
+    raw=None,
 ) -> LookupResult:
     text = _text(address)
     return LookupResult(
@@ -220,6 +224,7 @@ def _result(
         longitude=longitude,
         source=source,
         notice=notice,
+        raw=raw,
     )
 
 

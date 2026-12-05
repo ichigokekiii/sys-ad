@@ -106,7 +106,7 @@
   }
 
   flip.addEventListener("click", function (event) {
-    if (event.target.closest("button, a, input, label, select, textarea")) return;
+    if (event.target.closest("button, a, input, label, select, textarea, summary, pre")) return;
     toggleFlip();
   });
 
